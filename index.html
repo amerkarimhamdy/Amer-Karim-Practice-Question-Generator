@@ -125,6 +125,11 @@
       note.className = 'msg';
       return;
     }
+    if (String(answer.value).trim() === '') {
+      note.textContent = 'اكتب إجابتك الأول، وبعدين اضغط تحقق.';
+      note.className = 'msg';
+      return;
+    }
     try {
       var r = Practice.check(seed, Number(answer.value));
       total += 1;
