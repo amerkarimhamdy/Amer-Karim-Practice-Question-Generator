@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-practice-question-generator",
+  "version": "1.0.0",
+  "description": "Practice questions with fresh numbers: a seeded generator over five syllabus templates, an answer check with a rounding allowance, and a worked solution - an Arabic revision tool by Amer Karim",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "chemistry", "maths", "practice", "revision", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
