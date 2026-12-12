@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · أسئلة تدريب بأرقام جديدة</title>
+<meta name="description" content="أسئلة تدريب في الفيزياء والكيمياء والرياضيات بأرقام جديدة كل مرة، مع تصحيح الإجابة وحل مفصّل، وعدّاد للنقاط.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:820px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:640px; color:var(--dim); font-size:14.5px; }
+  main { max-width:820px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  .question { font-size:17px; background:rgba(255,255,255,.8); border:1px solid var(--line); border-radius:16px; padding:14px 16px; min-height:64px; }
+  .tag { display:inline-block; font-size:12px; color:#8d7f99; border:1px solid var(--line); border-radius:999px; padding:2px 10px; margin-bottom:8px; }
+  input[type=number] {
+    font-family:inherit; font-size:16px; color:var(--ink); background:rgba(255,255,255,.85);
+    border:1px solid var(--line); border-radius:14px; padding:10px 13px; width:150px;
+  }
+  input[type=number]:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  button {
+    font-family:inherit; font-size:15px; color:#fff; background:linear-gradient(180deg,#c2648f,#a9507a);
+    border:0; border-radius:14px; padding:10px 20px; cursor:pointer;
+  }
+  button.ghost { background:rgba(255,255,255,.85); color:#8a5f7c; border:1px solid var(--line); }
+  button:active { transform:translateY(1px); }
+  .row { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr 1fr; margin-top:14px; }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .msg { min-height:22px; font-size:14px; margin-top:12px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#5f8a68; }
+  .solution { margin-top:10px; font-size:14px; color:#5d4b6b; background:rgba(255,255,255,.6); border-radius:14px; padding:10px 14px; display:none; }
+  footer { max-width:820px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:120px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· أسئلة تدريب</span></h1>
+  <p class="sub">أسئلة من المنهج بأرقام جديدة كل مرة: قانون أوم، والقدرة، والكثافة، وعدد المولات، ومعادلات الحركة. اكتب إجابتك، والصفحة بتصححها وبتوريك الحل.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>السؤال</h2>
+    <p class="hint">اضغط «سؤال جديد» لأي عدد من الأسئلة. الإجابة بتتقبل لو كانت قريبة بفارق نص في المية.</p>
+    <span class="tag" id="tagOut">-</span>
+    <div class="question" id="promptOut">-</div>
+    <div class="row" style="margin-top:14px">
+      <span><label for="answer">إجابتك</label> <input type="number" id="answer" step="0.01" placeholder="0"></span>
+      <span id="unitOut" class="ltr" style="color:#8d7f99">-</span>
+      <button id="checkBtn">تحقق</button>
+      <button id="nextBtn" class="ghost">سؤال جديد</button>
+    </div>
+    <div class="msg" id="note"></div>
+    <div class="solution" id="solutionOut"></div>
+  </section>
+
+  <section class="card">
+    <h2>نتيجتك</h2>
+    <div class="out">
+      <div class="cell"><div class="k">إجابات صحيحة</div><div class="v" id="rightOut">0</div></div>
+      <div class="cell"><div class="k">من إجمالي</div><div class="v" id="totalOut">0</div></div>
+    </div>
+    <div class="msg" id="note2"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  var tagOut = document.getElementById('tagOut'), promptOut = document.getElementById('promptOut');
+  var answer = document.getElementById('answer'), unitOut = document.getElementById('unitOut');
+  var checkBtn = document.getElementById('checkBtn'), nextBtn = document.getElementById('nextBtn');
+  var note = document.getElementById('note'), solutionOut = document.getElementById('solutionOut');
+  var rightOut = document.getElementById('rightOut'), totalOut = document.getElementById('totalOut');
+  var note2 = document.getElementById('note2');
+  var seed = 1, current = null, right = 0, total = 0, answered = false;
+
+  function showQuestion() {
+    current = Practice.question(seed);
+    tagOut.textContent = current.label;
+    promptOut.textContent = current.prompt;
+    unitOut.textContent = current.unit;
+    answer.value = '';
+    note.textContent = '';
+    note.className = 'msg';
+    solutionOut.style.display = 'none';
+    solutionOut.textContent = '';
+    answered = false;
+  }
+
+  function checkAnswer() {
+    if (answered) {
+      note.textContent = 'خد سؤال جديد وكمّل.';
+      note.className = 'msg';
+      return;
+    }
+    try {
+      var r = Practice.check(seed, Number(answer.value));
+      total += 1;
+      answered = true;
+      if (r.correct) {
+        right += 1;
+        note.textContent = 'صح. الإجابة ' + Number(r.answer.toPrecision(6)) + ' ' + current.unit + '.';
+        note.className = 'msg good';
+      } else {
+        note.textContent = 'مش صح. الإجابة الصح ' + Number(r.answer.toPrecision(6)) + ' ' + current.unit + '، وإجابتك بعيدة بـ ' + Number(r.gap.toPrecision(3)) + '.';
+        note.className = 'msg bad';
+      }
+      solutionOut.textContent = current.working;
+      solutionOut.style.display = 'block';
+      rightOut.textContent = String(right);
+      totalOut.textContent = String(total);
+      note2.textContent = total ? 'نسبتك ' + Math.round(right / total * 100) + '٪ من ' + total + ' سؤال.' : '';
+      note2.className = 'msg good';
+    } catch (err) {
+      note.textContent = err.message;
+      note.className = 'msg bad';
+    }
+  }
+
+  checkBtn.addEventListener('click', checkAnswer);
+  nextBtn.addEventListener('click', function () {
+    seed += 1;
+    showQuestion();
+  });
+  answer.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') checkAnswer();
+  });
+
+  showQuestion();
+})();
+</script>
+</body>
+</html>
